@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>BABA Search Engine</title>
+<style>
+:root{--blue:#2864dc;--ink:#202124;--muted:#667085;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:flex-end;gap:12px;padding:18px 22px}
+button,.linkbtn{border:0;border-radius:22px;padding:10px 16px;background:#f1f4f9;color:#263247;cursor:pointer;font-size:14px}
+main{width:min(720px,92%);margin:clamp(50px,13vh,125px) auto 40px;text-align:center;flex:1}
+.logo{font-size:clamp(42px,9vw,68px);font-weight:800;letter-spacing:-3px;margin-bottom:8px}
+.logo span:nth-child(1){color:#2864dc}.logo span:nth-child(2){color:#16a765}.logo span:nth-child(3){color:#f2a900}.logo span:nth-child(4){color:#e34b4b}
+.tagline{font-size:14px;color:var(--muted);margin-bottom:30px}
+.searchbox{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:30px;padding:8px 10px 8px 18px;box-shadow:0 2px 8px #0000000d}
+.searchbox:focus-within{box-shadow:0 3px 14px #00000018;border-color:#c5d4f7}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;font-size:16px;padding:8px;background:transparent}
+.searchbox button{background:var(--blue);color:white;padding:11px 19px}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:55px auto 0;max-width:510px}
+.service{border:1px solid var(--line);border-radius:14px;padding:17px 8px;color:#344054;font-size:14px}
+.service .emoji{display:block;font-size:23px;margin-bottom:8px}
+.note{max-width:550px;margin:24px auto 0;color:var(--muted);font-size:12px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:16px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:480px){header{padding:14px}main{margin-top:65px}.searchbox{gap:4px;padding-left:13px}.searchbox button{padding:10px 13px}.services{margin-top:42px}}
+</style>
+</head>
+<body>
+<header><button id="langBtn" type="button">English</button><button id="accountBtn" type="button">BABA ID</button></header>
+<main>
+  <div class="logo" aria-label="BABA Search"><span>B</span><span>A</span><span>B</span><span>A</span></div>
+  <div class="tagline" id="tagline">आपकी दुनिया, एक खोज में</div>
+  <form id="searchForm" class="searchbox">
+    <input id="query" type="search" placeholder="यहाँ खोजें..." aria-label="Search" required>
+    <button id="searchBtn" type="submit">खोजें</button>
+  </form>
+  <div class="actions">
+    <button id="webBtn" type="button">वेब पर खोजें</button>
+    <button id="infoBtn" type="button">BABA के बारे में</button>
+  </div>
+  <section class="services" aria-label="Services">
+    <div class="service"><span class="emoji">🔎</span><span id="s1">BABA Search</span></div>
+    <div class="service"><span class="emoji">👤</span><span id="s2">BABA ID (जल्द)</span></div>
+    <div class="service"><span class="emoji">☁️</span><span id="s3">BABA Cloud (जल्द)</span></div>
+  </section>
+  <p class="note" id="note">यह शुरुआती डेमो है। खोज के परिणाम DuckDuckGo पर खुलेंगे। BABA का अपना सर्च इंडेक्स, अकाउंट और क्लाउड अभी तैयार नहीं हैं।</p>
+</main>
+<footer>© <span id="year"></span> BABA Search Engine · प्रारंभिक डेमो</footer>
+<script>
+const hi = {
+ tagline:"आपकी दुनिया, एक खोज में", placeholder:"यहाँ खोजें...", search:"खोजें",
+ web:"वेब पर खोजें", about:"BABA के बारे में", id:"BABA ID (जल्द)",
+ cloud:"BABA Cloud (जल्द)", note:"यह शुरुआती डेमो है। खोज के परिणाम DuckDuckGo पर खुलेंगे। BABA का अपना सर्च इंडेक्स, अकाउंट और क्लाउड अभी तैयार नहीं हैं।",
+ account:"BABA ID अभी उपलब्ध नहीं है। अकाउंट और OTP सुविधा बाद में सुरक्षित तरीके से जोड़ी जाएगी।",
+ aboutText:"BABA Search Engine एक शुरुआती प्रोजेक्ट है। अभी यह DuckDuckGo के जरिए वेब खोजता है; यह Google जैसा अपना स्वतंत्र सर्च इंजन नहीं है।"
+};
+const en = {
+ tagline:"Your world, one search away", placeholder:"Search here...", search:"Search",
+ web:"Search the web", about:"About BABA", id:"BABA ID (Coming soon)",
+ cloud:"BABA Cloud (Coming soon)", note:"This is an early demo. Search results open on DuckDuckGo. BABA's own search index, accounts and cloud are not built yet.",
+ account:"BABA ID is not available yet. Secure account and OTP features can be added later.",
+ aboutText:"BABA Search Engine is an early project. It currently searches the web through DuckDuckGo; it is not yet an independent search engine like Google."
+};
+let language="hi";
+function render(){
+ const t=language==="hi"?hi:en;
+ document.getElementById("tagline").textContent=t.tagline;
+ document.getElementById("query").placeholder=t.placeholder;
+ document.getElementById("searchBtn").textContent=t.search;
+ document.getElementById("webBtn").textContent=t.web;
+ document.getElementById("infoBtn").textContent=t.about;
+ document.getElementById("s2").textContent=t.id;
+ document.getElementById("s3").textContent=t.cloud;
+ document.getElementById("note").textContent=t.note;
+ document.getElementById("langBtn").textContent=language==="hi"?"English":"हिंदी";
+ document.getElementById("accountBtn").textContent="BABA ID";
+ document.documentElement.lang=language;
+}
+function search(){
+ const q=document.getElementById("query").value.trim();
+ if(q) window.open("https://duckduckgo.com/?q="+encodeURIComponent(q),"_blank","noopener");
+}
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();search()});
+document.getElementById("webBtn").addEventListener("click",search);
+document.getElementById("langBtn").addEventListener("click",()=>{language=language==="hi"?"en":"hi";render()});
+document.getElementById("accountBtn").addEventListener("click",()=>alert((language==="hi"?hi:en).account));
+document.getElementById("infoBtn").addEventListener("click",()=>alert((language==="hi"?hi:en).aboutText));
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
